@@ -1,12 +1,14 @@
 "use client";
 
 import type { DiagnosticReport } from "@/lib/types";
+import ExportMenu from "@/components/decode/ExportMenu";
 
 interface ErrorCardProps {
   report: DiagnosticReport;
+  network?: string;
 }
 
-export default function ErrorCard({ report }: ErrorCardProps) {
+export default function ErrorCard({ report, network }: ErrorCardProps) {
   const getSeverityStyles = (severity: string) => {
     switch (severity.toLowerCase()) {
       case "fatal":
@@ -23,7 +25,7 @@ export default function ErrorCard({ report }: ErrorCardProps) {
   };
 
   return (
-    <div className="card-interactive bg-slate-900 border border-slate-800 rounded-xl p-6 shadow-xl max-w-3xl mx-auto my-6 text-slate-100">
+    <div id="prism-report" className="card-interactive bg-slate-900 border border-slate-800 rounded-xl p-6 shadow-xl max-w-3xl mx-auto my-6 text-slate-100">
       <div className="flex items-start justify-between mb-4">
         <div>
           <span className="text-xs font-bold text-violet-400 uppercase tracking-wider">
@@ -36,11 +38,18 @@ export default function ErrorCard({ report }: ErrorCardProps) {
             </span>
           </h3>
         </div>
-        <span
-          className={`text-xs px-2.5 py-1 rounded border font-medium ${getSeverityStyles(report.severity)}`}
-        >
-          {report.severity.toUpperCase()}
-        </span>
+        <div className="flex items-center gap-2">
+          <ExportMenu
+            report={report}
+            network={network}
+            txHash={report.transaction_context?.tx_hash}
+          />
+          <span
+            className={`text-xs px-2.5 py-1 rounded border font-medium ${getSeverityStyles(report.severity)}`}
+          >
+            {report.severity.toUpperCase()}
+          </span>
+        </div>
       </div>
 
       <div className="bg-slate-950 rounded-lg p-4 border border-slate-800 mb-6">
